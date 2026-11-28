@@ -10,13 +10,16 @@ How It Works:
 3. Outputs information about meals for the specified input. 
 
 Project Roadmap:
-[x] Set up repo and workspace
-[x] Access Purdue Dining data and output list of meals
-[x] Output list of meals based on dining courts and times
-[-] Set up selection to view specific meals
-[-] Output selected meals that are available alongside general information.
-[-] Set up better organization and viewing for user.
-[-]Final bug fixes
+-[x] Set up repo and workspace
+-[x] Access Purdue Dining data and output list of meals
+-[x] Output list of meals based on dining courts and times
+-[x] Set up selection to view specific meals
+-[x] Output selected meals that are available alongside general information.
+-[x] Set up better organization and viewing for user.
+-[-]Final bug fixes
+
+Step-by-Step:
+1. Clone Repo
 
 Project MVP:
 Parse and sort JSON data from Purdue Dining API. Sort data and output into a list for selected times and dining courts.

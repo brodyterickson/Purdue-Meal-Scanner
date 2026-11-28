@@ -1,0 +1,2 @@
+javac MealScanner.java
+java MealScanner
