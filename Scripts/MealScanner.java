@@ -1,1 +1,112 @@
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
+public class MealScanner {
+
+    private static final String BASE_URL = "https://api.hfs.purdue.edu/menus/v2";
+//#region Json Parsing
+    public static String fetchMenuJson(String location, String dateStr) throws IOException, InterruptedException {
+        String encodedLocation = location.trim().replace(" ", "%20");
+        String endpoint = String.format("%s/locations/%s/%s", BASE_URL, encodedLocation, dateStr.trim());
+
+        HttpClient client = HttpClient.newBuilder()
+                .connectTimeout(Duration.ofSeconds(10))
+                .build();
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(endpoint))
+                .header("Accept", "application/json")
+                .timeout(Duration.ofSeconds(15))
+                .GET()
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            throw new IOException("HTTP " + response.statusCode() + " from Purdue Dining API");
+        }
+        return response.body();
+    }
+
+    private static String extractStringField(String json, String fieldName) {
+        Pattern pattern = Pattern.compile("\"" + Pattern.quote(fieldName) + "\"\\s*:\\s*\"([^\"]*)\"");
+        Matcher matcher = pattern.matcher(json);
+        return matcher.find() ? matcher.group(1) : "";
+    }
+
+    private static boolean extractBooleanField(String json, String fieldName) {
+        Pattern pattern = Pattern.compile("\"" + Pattern.quote(fieldName) + "\"\\s*:\\s*(true|false)", Pattern.CASE_INSENSITIVE);
+        Matcher matcher = pattern.matcher(json);
+        return matcher.find() && Boolean.parseBoolean(matcher.group(1));
+    }
+
+    private static List<String> extractAllValuesForKey(String json, String keyName) {
+        List<String> values = new ArrayList<>();
+        Pattern pattern = Pattern.compile("\"" + Pattern.quote(keyName) + "\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
+        Matcher matcher = pattern.matcher(json);
+        while (matcher.find()) {
+            String unescaped = matcher.group(1)
+                    .replace("\\\"", "\"")
+                    .replace("\\\\", "\\")
+                    .replace("\\u0026", "&");
+            values.add(unescaped);
+        }
+        return values;
+    }
+//#endregion
+
+    public static void displayMenu(String json, String location, String dateStr) {
+        boolean available = extractBooleanField(json, "Available");
+        String reportedDate = extractStringField(json, "Date");
+        String displayDate = reportedDate.isEmpty() ? dateStr : reportedDate;
+
+        System.out.println(location + " (" + displayDate + ")");
+        if (!available) {
+            System.out.println("No menu available for this location and date.");
+            return;
+        }
+
+        // Pull item names cleanly from the payload for an immediate readable list
+        List<String> names = extractAllValuesForKey(json, "Name");
+        if (names.isEmpty()) {
+            System.out.println("Menu marked available, but no named entries were found.");
+            return;
+        }
+
+        System.out.println("Found " + names.size() + " named menu/meal/station entries:");
+        for (String name : names) {
+            System.out.println("  - " + name);
+        }
+    }
+    public static void main(String[] args) {
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.print("Enter dining location (e.g., Windsor, Wiley, Ford, Earhart): ");
+            String location = scanner.nextLine().trim();
+
+            System.out.print("Enter date (YYYY-MM-DD, blank for today): ");
+            String dateInput = scanner.nextLine().trim();
+            if (dateInput.isEmpty()) {
+                dateInput = LocalDate.now().toString();
+            }
+
+            String json = fetchMenuJson(location, dateInput);
+            displayMenu(json, location, dateInput);
+        } catch (IOException e) {
+            System.err.println("I/O or HTTP error: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Request interrupted: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.err.println("Invalid URL or input: " + e.getMessage());
+        }
+    }
+}
