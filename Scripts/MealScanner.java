@@ -69,15 +69,16 @@ public class MealScanner {
                 matcher.group(1).equals("Wheat")) {
                 continue;
             }
-            String meal = matcher.group(1);
-            if(meal.contains((foodType))){
-                values.add(" - " + meal);
+            String name = matcher.group(1);
+
+            if(name.equals("Breakfast") || 
+                name.equals("Lunch") || 
+                name.equals("Dinner") || 
+                name.equals("Brunch")){
+                values.add("Period: " + name);
             }
-            else if(meal.equals("Breakfast") || 
-                meal.equals("Lunch") || 
-                meal.equals("Dinner") || 
-                meal.equals("Brunch")){
-                values.add("Period: " + meal);
+            if(name.contains((foodType))){
+                values.add(" - " + name);
             }
         }
         return values;
@@ -87,7 +88,7 @@ public class MealScanner {
     public static void displayMenu(String json, String location, String dateStr, String foodType) {
         boolean available = extractBooleanField(json, "IsPublished");
         String reportedDate = extractStringField(json, "Date");
-        String displayDate = reportedDate.isEmpty() ? dateStr : reportedDate;
+        String displayDate = reportedDate;
 
         System.out.println(location + " (" + displayDate + ")");
         if (!available) {
@@ -97,31 +98,46 @@ public class MealScanner {
 
         List<String> meals = getMealsList(json, "Name", foodType);
         if (meals.isEmpty()) {
-            System.out.println("Menu marked available, but no named entries were found.");
+            System.out.println("No meals found for the specified food type.");
             return;
         }
-
-        System.out.println("Found " + meals.size() + " named menu/meal/station entries:");
+        
         for (String meal : meals) {
             System.out.println(meal);
         }
     }
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            System.out.print("Enter dining location (Windsor, Wiley, Ford, Earhart, Hillenbrand): ");
-            String location = scanner.nextLine().trim();
+            System.out.print("Enter dining location (Windsor, Wiley, Ford, Earhart, Hillenbrand - Blank for all): ");
+            String location = scanner.nextLine();
 
-            System.out.print("Enter date (YYYY-MM-DD, blank for today): ");
-            String dateInput = scanner.nextLine().trim();
+            System.out.print("Enter date (YYYY-MM-DD - Blank for today): ");
+            String dateInput = scanner.nextLine();
             if (dateInput.isEmpty()) {
                 dateInput = LocalDate.now().toString();
             }
 
-            String json = fetchMenuJson(location, dateInput);
-            System.out.print("Enter food type (Pizza, Chicken, etc.): ");
-            String foodType = scanner.nextLine().trim();
+            System.out.print("Enter food type (Pizza, Chicken, etc. - Blank for all): ");
+            String foodType = scanner.nextLine();
 
+            if(location.isEmpty()){
+                String json = fetchMenuJson("Windsor", dateInput);
+                displayMenu(json, "Windsor", dateInput, foodType);
+                json = fetchMenuJson("Wiley", dateInput);
+                displayMenu(json, "Wiley", dateInput, foodType);
+                json = fetchMenuJson("Ford", dateInput);
+                displayMenu(json, "Ford", dateInput, foodType);
+                json = fetchMenuJson("Earhart", dateInput);
+                displayMenu(json, "Earhart", dateInput, foodType);
+                json = fetchMenuJson("Hillenbrand", dateInput);
+                displayMenu(json, "Hillenbrand", dateInput, foodType);
+            }
+            else{
+                String json = fetchMenuJson(location, dateInput);
             displayMenu(json, location, dateInput, foodType);
+            }
+
+            
         } catch (IOException e) {
             System.err.println("I/O or HTTP error: " + e.getMessage());
         } catch (InterruptedException e) {

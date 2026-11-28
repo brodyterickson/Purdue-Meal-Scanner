@@ -2,10 +2,10 @@
 An application that pulls data and shows information about current meals available at Purdue Dining halls.
 
 Problem: 
-Make a better organized system that shows everything available at the time rather than needing to move through menus. Also allow for favoriting specific meals and knowing when they are available.
+Make a better organized system that shows everything available at the time rather than needing to move through menus. Also allow for viewing specific meals and knowing when they are available.
 
 How It Works:
-1. The program asks for input about a dining hall and date
+1. The program asks for input about a dining hall, date, and type of food
 2. The program uses JSON parsing and HttpClient connections to access data on Purdue Dining servers.
 3. Outputs information about meals for the specified input. 
 
@@ -13,8 +13,8 @@ Project Roadmap:
 [x] Set up repo and workspace
 [x] Access Purdue Dining data and output list of meals
 [x] Output list of meals based on dining courts and times
-[-] Set up favoriting to favorite specific meals
-[-] Output favorited meals that are available alongside general information.
+[-] Set up selection to view specific meals
+[-] Output selected meals that are available alongside general information.
 [-] Set up better organization and viewing for user.
 [-]Final bug fixes
 
