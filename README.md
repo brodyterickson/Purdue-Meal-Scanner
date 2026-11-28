@@ -19,7 +19,47 @@ Project Roadmap:
 -[-]Final bug fixes
 
 Step-by-Step:
-1. Clone Repo
+1. Download the newest release.
+2. Run the Application.bat file.
+3. Follow prompts and input your choices for Location, Date, and Food.
+4. View Outputted meals/information.
+
+Examples:
+User Inputs: Blank, 2026-12-03, Sausage
+Output: 
+Windsor (12/3/2026)
+Period: Lunch
+Period: Dinner
+Wiley (12/3/2026)
+Period: Breakfast
+ - Sausage Links
+Period: Lunch
+ - Pepperoni Sausage Pizza
+Period: Dinner
+ - Pepperoni Sausage Pizza
+Ford (12/3/2026)
+Period: Breakfast
+ - Sausage
+Period: Lunch
+ - Sausage & Queso Dip
+Period: Dinner
+ - Sausage & Queso Dip
+Earhart (12/3/2026)
+Period: Breakfast
+ - Sausage Links
+Period: Lunch
+ - Polish Kielbasa Sausage
+Period: Dinner
+Hillenbrand (12/3/2026)
+Period: Brunch
+Period: Lunch
+ - Sweet Potato and Sausage Hash
+ - Sweet Potato and Sausage Hash
+ - Sweet Potato and Sausage Hash
+ - Sweet Potato and Sausage Hash
+Period: Dinner
+ - Sweet Potato and Sausage Hash
+ - Sweet Potato and Sausage Hash
 
 Project MVP:
 Parse and sort JSON data from Purdue Dining API. Sort data and output into a list for selected times and dining courts.
