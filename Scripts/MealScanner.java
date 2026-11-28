@@ -49,23 +49,38 @@ public class MealScanner {
         return matcher.find() && Boolean.parseBoolean(matcher.group(1));
     }
 
-    private static List<String> extractAllValuesForKey(String json, String keyName) {
+    private static List<String> extractAllValues(String json, String keyName) {
         List<String> values = new ArrayList<>();
         Pattern pattern = Pattern.compile("\"" + Pattern.quote(keyName) + "\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
         Matcher matcher = pattern.matcher(json);
         while (matcher.find()) {
-            String unescaped = matcher.group(1)
+            if(matcher.group(1).equals("Coconut") || 
+                matcher.group(1).equals("Eggs") || 
+                matcher.group(1).equals("Fish") || 
+                matcher.group(1).equals("Gluten") || 
+                matcher.group(1).equals("Milk") || 
+                matcher.group(1).equals("Peanuts") || 
+                matcher.group(1).equals("Sesame") || 
+                matcher.group(1).equals("Shellfish") || 
+                matcher.group(1).equals("Soy") || 
+                matcher.group(1).equals("Tree Nuts") || 
+                matcher.group(1).equals("Vegetarian") || 
+                matcher.group(1).equals("Vegan") || 
+                matcher.group(1).equals("Wheat")) {
+                continue;
+            }
+            String meal = matcher.group(1)
                     .replace("\\\"", "\"")
                     .replace("\\\\", "\\")
                     .replace("\\u0026", "&");
-            values.add(unescaped);
+            values.add(meal);
         }
         return values;
     }
 //#endregion
 
     public static void displayMenu(String json, String location, String dateStr) {
-        boolean available = extractBooleanField(json, "Available");
+        boolean available = extractBooleanField(json, "IsPublished");
         String reportedDate = extractStringField(json, "Date");
         String displayDate = reportedDate.isEmpty() ? dateStr : reportedDate;
 
@@ -76,7 +91,7 @@ public class MealScanner {
         }
 
         // Pull item names cleanly from the payload for an immediate readable list
-        List<String> names = extractAllValuesForKey(json, "Name");
+        List<String> names = extractAllValues(json, "Name");
         if (names.isEmpty()) {
             System.out.println("Menu marked available, but no named entries were found.");
             return;
