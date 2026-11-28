@@ -17,7 +17,7 @@ Project Roadmap:
 - [] Set up selection to view specific meals
 - [] Output selected meals that are available alongside general information.
 - [] Set up better organization and viewing for user.
-- [] Final bug fixes
+- [x] Final bug fixes
 - [] .Bat file to allow for easy usage.
 - [] Final Release
 
