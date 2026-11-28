@@ -6,19 +6,20 @@ Make a better organized system that shows everything available at the time rathe
 
 How It Works:
 1. The program asks for input about a dining hall, date, and type of food
-2. The program uses JSON parsing and HttpClient connections to access data on Purdue Dining servers.
-3. Outputs information about meals for the specified input. 
+2. The program uses JSON parsing and HttpClient connections to access data on Purdue Dining API servers.
+3. Creates a list of meals based on JSON data and specified inputs.
+4. Outputs information about meals for the specified input. 
 
 Project Roadmap:
-- [x] Set up repo and workspace
-- [x] Access Purdue Dining data and output list of meals
-- [x] Output list of meals based on dining courts and times
-- [x] Set up selection to view specific meals
-- [x] Output selected meals that are available alongside general information.
-- [x] Set up better organization and viewing for user.
-- [-] Final bug fixes
-- [x] .Bat file to allow for easy usage.
-- [x] Final Release
+- [] Set up repo and workspace
+- [] Access Purdue Dining data and output list of meals
+- [] Output list of meals based on dining courts and times
+- [] Set up selection to view specific meals
+- [] Output selected meals that are available alongside general information.
+- [] Set up better organization and viewing for user.
+- [] Final bug fixes
+- [] .Bat file to allow for easy usage.
+- [] Final Release
 
 Step-by-Step:
 1. Download the newest release.
@@ -67,7 +68,7 @@ Period: Dinner
 Project MVP:  
 Parse and sort JSON data from Purdue Dining API. Sort data and output into a list for selected times and dining courts.
 
-Project Tech Stack:
+Project Tech Stack:  
 Java  
 java.net.http, java.time  
 VS Code  
