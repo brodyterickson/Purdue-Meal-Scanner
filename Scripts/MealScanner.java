@@ -49,7 +49,7 @@ public class MealScanner {
         return matcher.find() && Boolean.parseBoolean(matcher.group(1));
     }
 
-    private static List<String> extractAllValues(String json, String keyName) {
+    private static List<String> getMealsList(String json, String keyName, String foodType) {
         List<String> values = new ArrayList<>();
         Pattern pattern = Pattern.compile("\"" + Pattern.quote(keyName) + "\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\"");
         Matcher matcher = pattern.matcher(json);
@@ -69,17 +69,22 @@ public class MealScanner {
                 matcher.group(1).equals("Wheat")) {
                 continue;
             }
-            String meal = matcher.group(1)
-                    .replace("\\\"", "\"")
-                    .replace("\\\\", "\\")
-                    .replace("\\u0026", "&");
-            values.add(meal);
+            String meal = matcher.group(1);
+            if(meal.contains((foodType))){
+                values.add(" - " + meal);
+            }
+            else if(meal.equals("Breakfast") || 
+                meal.equals("Lunch") || 
+                meal.equals("Dinner") || 
+                meal.equals("Brunch")){
+                values.add("Period: " + meal);
+            }
         }
         return values;
     }
 //#endregion
 
-    public static void displayMenu(String json, String location, String dateStr) {
+    public static void displayMenu(String json, String location, String dateStr, String foodType) {
         boolean available = extractBooleanField(json, "IsPublished");
         String reportedDate = extractStringField(json, "Date");
         String displayDate = reportedDate.isEmpty() ? dateStr : reportedDate;
@@ -90,21 +95,20 @@ public class MealScanner {
             return;
         }
 
-        // Pull item names cleanly from the payload for an immediate readable list
-        List<String> names = extractAllValues(json, "Name");
-        if (names.isEmpty()) {
+        List<String> meals = getMealsList(json, "Name", foodType);
+        if (meals.isEmpty()) {
             System.out.println("Menu marked available, but no named entries were found.");
             return;
         }
 
-        System.out.println("Found " + names.size() + " named menu/meal/station entries:");
-        for (String name : names) {
-            System.out.println("  - " + name);
+        System.out.println("Found " + meals.size() + " named menu/meal/station entries:");
+        for (String meal : meals) {
+            System.out.println(meal);
         }
     }
     public static void main(String[] args) {
         try (Scanner scanner = new Scanner(System.in)) {
-            System.out.print("Enter dining location (e.g., Windsor, Wiley, Ford, Earhart): ");
+            System.out.print("Enter dining location (Windsor, Wiley, Ford, Earhart, Hillenbrand): ");
             String location = scanner.nextLine().trim();
 
             System.out.print("Enter date (YYYY-MM-DD, blank for today): ");
@@ -114,7 +118,10 @@ public class MealScanner {
             }
 
             String json = fetchMenuJson(location, dateInput);
-            displayMenu(json, location, dateInput);
+            System.out.print("Enter food type (Pizza, Chicken, etc.): ");
+            String foodType = scanner.nextLine().trim();
+
+            displayMenu(json, location, dateInput, foodType);
         } catch (IOException e) {
             System.err.println("I/O or HTTP error: " + e.getMessage());
         } catch (InterruptedException e) {
