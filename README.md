@@ -11,15 +11,15 @@ How It Works:
 4. Outputs information about meals for the specified input. 
 
 Project Roadmap:
-- [ ] Set up repo and workspace
-- [ ] Access Purdue Dining data and output list of meals
-- [ ] Output list of meals based on dining courts and times
-- [ ] Set up selection to view specific meals
-- [ ] Output selected meals that are available alongside general information.
-- [ ] Set up better organization and viewing for user.
-- [x] Final bug fixes
-- [ ] .Bat file to allow for easy usage.
-- [ ] Final Release
+- [x] Set up repo and workspace
+- [x] Access Purdue Dining data and output list of meals
+- [x] Output list of meals based on dining courts and times
+- [x] Set up selection to view specific meals
+- [x] Output selected meals that are available alongside general information.
+- [x] Set up better organization and viewing for user.
+- [ ] Final bug fixes
+- [x] .Bat file to allow for easy usage.
+- [x] Final Release
 
 Step-by-Step:
 1. Download the newest release.
