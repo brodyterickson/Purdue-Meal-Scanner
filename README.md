@@ -75,5 +75,8 @@ Period: Dinner
  - Sweet Potato and Sausage Hash  
  - Sweet Potato and Sausage Hash  
 
+Video Walkthrough Link:
+https://youtu.be/epsdMjZ_7CM
+
 Project MVP:  
 Parse and sort JSON data from Purdue Dining API. Sort data and output into a list for selected times and dining courts.
