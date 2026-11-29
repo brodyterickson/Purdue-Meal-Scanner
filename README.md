@@ -11,31 +11,34 @@ How It Works:
 4. Outputs information about meals for the specified input. 
 
 Project Tech Stack:  
-Java  
-java.net.http, java.time  
-VS Code  
-Purdue Dining API  
+- Java  
+- java.net.http, java.time  
+- VS Code  
+- Purdue Dining API  
 
 Project Roadmap:
 - [x] Set up repo and workspace
 - [x] Access Purdue Dining data and output list of meals
 - [x] Output list of meals based on dining courts and times
 - [x] Set up selection to view specific meals
-- [x] Output selected meals that are available alongside general information.
-- [x] Set up better organization and viewing for user.
+- [x] Output selected meals that are available
+- [x] Set up better organization and viewing for user
+- [ ] Allow favoriting selected meals
+- [ ] Output a list of available favorite meals for specified times
+- [x] Create a .Bat file to allow for easy usage.
 - [ ] Final bug fixes
-- [x] .Bat file to allow for easy usage.
 - [x] Final Release
 
 Step-by-Step:
-1. Download the newest release.
+1. Download the latest release from GitHub.
 2. Extract the Source Code folder and navigate to the Scripts folder
 3. Run the Application.bat file.
 4. Follow prompts and input your choices for Location, Date, and Food.
 5. View Outputted meals/information.
 
-Examples:  
-User Inputs: Blank, 2026-12-03, Sausage  
+Example:  
+User Inputs: 
+Blank, 2026-12-03, Sausage  
 Output:  
 Windsor (12/3/2026)  
 Period: Lunch  
