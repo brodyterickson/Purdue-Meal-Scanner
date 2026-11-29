@@ -2,13 +2,19 @@
 An application that pulls data and shows information about current meals available at Purdue Dining halls.
 
 Problem: 
-Make a better organized system that shows everything available at the time rather than needing to move through menus. Also allow for viewing specific meals and knowing when they are available.
+Make a better organized system that shows meals available at the specified date rather than needing to move through menus. Also allow for viewing specific meals and knowing when they are available.
 
 How It Works:
 1. The program asks for input about a dining hall, date, and type of food
 2. The program uses JSON parsing and HttpClient connections to access data on Purdue Dining API servers.
 3. Creates a list of meals based on JSON data and specified inputs.
 4. Outputs information about meals for the specified input. 
+
+Project Tech Stack:  
+Java  
+java.net.http, java.time  
+VS Code  
+Purdue Dining API  
 
 Project Roadmap:
 - [x] Set up repo and workspace
@@ -23,7 +29,7 @@ Project Roadmap:
 
 Step-by-Step:
 1. Download the newest release.
-2. Extract the folder and navigate to /Scripts
+2. Extract the Source Code folder and navigate to the Scripts folder
 3. Run the Application.bat file.
 4. Follow prompts and input your choices for Location, Date, and Food.
 5. View Outputted meals/information.
@@ -67,9 +73,3 @@ Period: Dinner
 
 Project MVP:  
 Parse and sort JSON data from Purdue Dining API. Sort data and output into a list for selected times and dining courts.
-
-Project Tech Stack:  
-Java  
-java.net.http, java.time  
-VS Code  
-Purdue Dining API  
