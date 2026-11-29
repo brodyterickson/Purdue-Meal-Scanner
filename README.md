@@ -23,11 +23,12 @@ Project Roadmap:
 - [x] Set up selection to view specific meals
 - [x] Output selected meals that are available
 - [x] Set up better organization and viewing for user
+- [x] Initial Release 
 - [ ] Allow favoriting selected meals
 - [ ] Output a list of available favorite meals for specified times
 - [x] Create a .Bat file to allow for easy usage.
 - [ ] Final bug fixes
-- [x] Final Release
+- [ ] Final Release
 
 Step-by-Step:
 1. Download the latest release from GitHub.
